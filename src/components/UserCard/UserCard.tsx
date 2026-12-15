@@ -1,9 +1,23 @@
 import { useContext } from "react";
 import { UserContext } from "../../context/UserContext";
-import type { User } from "../../types/User";
+import { Gender, type User } from "../../types/User";
 import "./UserCard.css";
 
 type UserCardProps = { user: User };
+
+// Placeholder portrait from randomuser.me: women's or men's photos depending on the
+// chosen gender; for "Divers" or no answer it alternates, so the list stays mixed.
+function avatarUrl(user: User): string {
+  const set =
+    user.gender === Gender.FEMALE
+      ? "women"
+      : user.gender === Gender.MALE
+        ? "men"
+        : user.id % 2 === 0
+          ? "women"
+          : "men";
+  return `https://randomuser.me/api/portraits/${set}/${Math.floor((user.id * 7) % 99) + 1}.jpg`;
+}
 
 function IconCalendar() {
   return (
@@ -131,7 +145,7 @@ function UserCard({ user }: UserCardProps) {
     <div className="usercard">
       <div className="usercard-header">
         <img
-          src={`https://randomuser.me/api/portraits/men/${Math.floor((user.id * 7) % 99) + 1}.jpg`}
+          src={avatarUrl(user)}
           alt={user.name}
           className="usercard-avatar"
         />

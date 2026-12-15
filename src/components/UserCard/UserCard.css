@@ -1,5 +1,6 @@
 .usercard {
   position: relative;
+  min-width: 0; /* grid item: allow shrinking, long texts are cut with … instead */
   background-color: #1e1e2e;
   border: 1px solid #2e2e42;
   border-radius: 16px;

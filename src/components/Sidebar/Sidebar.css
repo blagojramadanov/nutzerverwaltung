@@ -100,3 +100,29 @@
   justify-content: center;
   opacity: 0.85;
 }
+
+/* Small screens: full-width bar above the content, menu items side by side. */
+@media (max-width: 720px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    border-right: none;
+    border-bottom: 1px solid #2e2e42;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.75rem;
+  }
+
+  .sidebar-section-label {
+    display: none;
+  }
+
+  .sidebar-nav a,
+  .sidebar-btn {
+    width: auto;
+  }
+}

@@ -10,6 +10,20 @@
 
 .layout-content {
   flex-grow: 1;
+  /* Without min-width: 0 a flex item never gets narrower than its content,
+     so long (nowrap) card texts pushed the cards out of the page. */
+  min-width: 0;
   padding: 1.5rem;
   overflow-y: auto;
+}
+
+/* Small screens: sidebar on top instead of next to the content. */
+@media (max-width: 720px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .layout-content {
+    padding: 0.75rem;
+  }
 }

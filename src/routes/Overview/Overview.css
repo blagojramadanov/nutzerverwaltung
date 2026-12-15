@@ -89,8 +89,20 @@
   color: #4a4a6a;
 }
 
+/* As many columns as fit (min. 300px per card); never wider than the container. */
 .overview-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1rem;
+}
+
+@media (max-width: 720px) {
+  .overview {
+    padding: 1rem;
+  }
+
+  .overview-header {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
 }
